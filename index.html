@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>スプレッドシート最強ショートカット - 厳選修正版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap');
+        
+        :root {
+            --sheets-green: #0f9d58;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            color: #1a1a1b;
+        }
+
+        .kbd-container {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        kbd {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            min-width: 38px;
+            height: 38px;
+            box-shadow: 0 3px 0 #9ca3af;
+            color: #111827;
+            position: relative;
+            top: -2px;
+        }
+
+        .kbd-win {
+            font-size: 0.65rem;
+            color: #6b7280;
+            background: #f9fafb;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px dashed #d1d5db;
+            margin-top: 4px;
+            display: block;
+            width: fit-content;
+        }
+
+        .category-block {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .category-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .shortcut-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+        }
+
+        .shortcut-card:hover {
+            border-color: var(--sheets-green);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .shortcut-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .shortcut-desc {
+            font-size: 0.85rem;
+            color: #4b5563;
+            line-height: 1.5;
+        }
+
+        .accent-green { border-left: 6px solid #0f9d58; }
+        .accent-blue { border-left: 6px solid #3b82f6; }
+        .accent-purple { border-left: 6px solid #8b5cf6; }
+
+        .setup-alert {
+            background-color: #fef2f2;
+            border: 1px solid #fee2e2;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 640px) {
+            .category-block { padding: 1rem; }
+        }
+    </style>
+</head>
+<body class="py-10 px-4 md:px-10">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Main Header -->
+        <div class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl font-black text-gray-900 mb-4 tracking-tight">
+                スプレッドシート <span class="text-green-600">厳選ショートカット</span>
+            </h1>
+            <p class="text-gray-500 max-w-2xl mx-auto font-medium">
+                初心者が最初に覚えるべき必須操作をまとめました。<br>
+                <span class="text-xs border-b border-gray-300">※ Mac版をメイン表記、( )内はWindows版の操作です。</span>
+            </p>
+        </div>
+
+        <!-- 重要設定アラート -->
+        <div class="setup-alert">
+            <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+            <p class="text-sm">
+                重要：ショートカットが効かない場合は、メニューの「ヘルプ」→「キーボード ショートカット」から<br class="hidden md:block">
+                <span class="underline">「対応するスプレッドシートのショートカットを有効にする」を<strong>ON</strong></span>にしてください。
+            </p>
+        </div>
+
+        <!-- 1. 基本の必須操作 -->
+        <section class="category-block">
+            <h2 class="category-title text-green-700">
+                <i class="fa-solid fa-star"></i> 01. 基本の必須操作
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Copy -->
+                <div class="shortcut-card accent-green">
+                    <div class="kbd-container">
+                        <kbd>⌘</kbd> <span class="text-gray-400 text-xs">+</span> <kbd>C</kbd>
+                    </div>
+                    <span class="kbd-win">Win: Ctrl + C</span>
+                    <h3 class="shortcut-name">コピー</h3>
+                    <p class="shortcut-desc">選択したセルをコピーします。</p>
+                </div>
+                <!-- Paste -->
+                <div class="shortcut-card accent-green">
+                    <div class="kbd-container">
+                        <kbd>⌘</kbd> <span class="text-gray-400 text-xs">+</span> <kbd>V</kbd>
+                    </div>
+                    <span class="kbd-win">Win: Ctrl + V</span>
+                    <h3 class="shortcut-name">貼り付け</h3>
+                    <p class="shortcut-desc">コピーした内容を貼り付けます。</p>
+                </div>
+                <!-- Cut -->
+                <div class="shortcut-card accent-green">
+                    <div class="kbd-container">
+                        <kbd>⌘</kbd> <span class="text-gray-400 text-xs">+</span> <kbd>X</kbd>
+                    </div>
+                    <span class="kbd-win">Win: Ctrl + X</span>
+                    <h3 class="shortcut-name">切り取り</h3>
+                    <p class="shortcut-desc">セルの内容を切り取ります。</p>
+                </div>
+                <!-- Undo -->
+                <div class="shortcut-card accent-green">
+                    <div class="kbd-container">
+                        <kbd>⌘</kbd> <span class="text-gray-400 text-xs">+</span> <kbd>Z</kbd>
+                    </div>
+                    <span class="kbd-win">Win: Ctrl + Z</span>
+                    <h3 class="shortcut-name">元に戻す</h3>
+                    <p class="shortcut-desc">直前の操作をキャンセルします。</p>
+                </div>
+                <!-- Redo -->
+                <div class="shortcut-card accent-green">
+                    <div class="kbd-container">
+                        <kbd>⌘</kbd> <span class="text-gray-400 text-xs">+</span> <kbd>Y</kbd>
+                    </div>
+                    <span class="kbd-win">Win: Ctrl + Y</span>
+                    <h3 class="shortcut-name">やり直し</h3>
+                    <p class="shortcut-desc">「元に戻す」をさらに取り消します。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 移動・選択 -->
+        <section class="category-block">
+            <h2 class="category-title text-blue-700">
+                <i class="fa-solid fa-bolt"></i> 02. 爆速移動と範囲選択
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Jump -->
+                <div class="shortcut-card accent-blue">
+                    <div class="kbd-container">
+                        <kbd>⌘</kbd> <span class="text-gray-400 text-xs">+</span> <kbd>矢印</kbd>
+                    </div>
+                    <span class="kbd-win">Win: Ctrl + 矢印</span>
+                    <h3 class="shortcut-name">データ端へ移動</h3>
+                    <p class="shortcut-desc">データが入っている一番端のセルまでジャンプします。</p>
+                </div>
+                <!-- Select to End -->
+                <div class="shortcut-card accent-blue">
+                    <div class="kbd-container">
+                        <kbd>⌘</kbd> <span class="text-gray-400 text-xs">+</span> <kbd>Shift</kbd> <span class="text-gray-400 text-xs">+</span> <kbd>矢印</kbd>
+                    </div>
+                    <span class="kbd-win">Win: Ctrl + Shift + 矢印</span>
+                    <h3 class="shortcut-name">範囲選択</h3>
+                    <p class="shortcut-desc">現在のセルからデータ端までを一気に選択します。</p>
+                </div>
+                <!-- Select All -->
+                <div class="shortcut-card accent-blue">
+                    <div class="kbd-container">
+                        <kbd>⌘</kbd> <span class="text-gray-400 text-xs">+</span> <kbd>A</kbd>
+                    </div>
+                    <span class="kbd-win">Win: Ctrl + A</span>
+                    <h3 class="shortcut-name">全選択</h3>
+                    <p class="shortcut-desc">表全体、またはシート全体を選択します。</p>
+                </div>
+                <!-- Select Row -->
+                <div class="shortcut-card accent-blue">
+                    <div class="kbd-container">
+                        <kbd>Shift</kbd> <span class="text-gray-400 text-xs">+</span> <kbd>Space</kbd>
+                    </div>
+                    <span class="kbd-win">Win: Shift + Space</span>
+                    <h3 class="shortcut-name">行を選択</h3>
+                    <p class="shortcut-desc">現在の行を横一列すべて選択します。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. シート・管理 -->
+        <section class="category-block">
+            <h2 class="category-title text-purple-700">
+                <i class="fa-solid fa-layer-group"></i> 03. 管理とヘルプ
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Help -->
+                <div class="shortcut-card bg-gray-900 text-white border-none">
+                    <div class="kbd-container">
+                        <kbd class="shadow-none border-none">⌘</kbd> <span class="text-gray-400 text-xs">+</span> <kbd class="shadow-none border-none">/</kbd>
+                    </div>
+                    <span class="text-xs text-gray-400 mt-1 block">Win: Ctrl + /</span>
+                    <h3 class="shortcut-name text-white">ショートカット一覧</h3>
+                    <p class="shortcut-desc text-gray-400">
+                        すべてのショートカットを確認できます。設定の有効化（ON）もここから行います。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <div class="text-center text-gray-400 text-sm mt-10">
+            <p>© スプレッドシート初心者救済ガイド - 高品質・最速仕事術</p>
+        </div>
+    </div>
+
+</body>
+</html>
